@@ -16,7 +16,7 @@
 <!-- Équivalent Android/Chrome : sans ce manifest, "Ajouter à l'écran d'accueil"
          ignore l'icône personnalisée et prend une icône générique. -->
     <link rel="manifest" href="manifest.json">
-    <title>JenyTracker 2026</title>
+    <title>JenyTracker</title>
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- Canvas Confetti Library -->
@@ -151,7 +151,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold text-slate-800">JenyTracker <span class="text-pink-400 font-medium">2026</span></h1>
+                        <h1 class="text-xl font-bold text-slate-800">JenyTracker</h1>
                         <p class="text-xs text-slate-400">Discipline vaut mieux que motivation</p>
                     </div>
                 </div>
@@ -185,20 +185,23 @@
             
             <div class="flex items-center gap-4 w-full md:w-auto justify-center">
                 <nav class="flex bg-slate-100 p-1 rounded-xl w-full md:w-auto justify-between md:justify-start">
-                    <button onclick="switchTab('habit-tracker')" id="btn-habit-tracker" class="tab-btn flex-1 md:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 bg-white text-pink-600 shadow-sm">
+                    <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn flex-1 md:flex-none px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 bg-white text-pink-600 shadow-sm">
+                        📊 Accueil
+                    </button>
+                    <button onclick="switchTab('habit-tracker')" id="btn-habit-tracker" class="tab-btn flex-1 md:flex-none px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
                         🌱 Tracker
                     </button>
-                    <button onclick="switchTab('todo')" id="btn-todo" class="tab-btn flex-1 md:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
+                    <button onclick="switchTab('todo')" id="btn-todo" class="tab-btn flex-1 md:flex-none px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
                         🎯 Todo
                     </button>
                     <!-- ONGLET AGENDA EN 3EME POSITION -->
-                    <button onclick="switchTab('agenda')" id="btn-agenda" class="tab-btn flex-1 md:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
+                    <button onclick="switchTab('agenda')" id="btn-agenda" class="tab-btn flex-1 md:flex-none px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
                         🗓️ Agenda
                     </button>
-                    <button onclick="switchTab('budget')" id="btn-budget" class="tab-btn flex-1 md:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
+                    <button onclick="switchTab('budget')" id="btn-budget" class="tab-btn flex-1 md:flex-none px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
                         💰 Budget
                     </button>
-                    <button onclick="switchTab('sante')" id="btn-sante" class="tab-btn flex-1 md:flex-none px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
+                    <button onclick="switchTab('sante')" id="btn-sante" class="tab-btn flex-1 md:flex-none px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
                         ❤️ Santé
                     </button>
                 </nav>
@@ -247,7 +250,15 @@
     <main id="app-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8">
         
         <!-- ================= PARTIE 1: HABIT TRACKER ================= -->
-        <section id="habit-tracker" class="tab-content active space-y-8">
+        <section id="dashboard" class="tab-content active space-y-5">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Bonjour 👋</h2>
+                <p id="dashboard-date" class="text-xs sm:text-sm text-slate-400 capitalize"></p>
+            </div>
+            <div id="dashboard-body" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <section id="habit-tracker" class="tab-content space-y-8">
             <div class="flex flex-col gap-2 bg-white p-3 sm:p-4 rounded-2xl border border-slate-100 shadow-xs">
                 <div>
                     <h2 class="text-base sm:text-lg font-bold text-slate-800">Suivi des Habitudes</h2>
@@ -257,6 +268,7 @@
                         <button onclick="navigateMonth(-1)" class="px-2 py-1 bg-white hover:bg-slate-50 text-slate-700 rounded-lg shadow-xs font-semibold text-[11px]">
                             ←
                         </button>
+                        <select id="habit-year-select" onchange="changeYear()" class="bg-transparent font-semibold border-none text-pink-700 focus:ring-0 cursor-pointer text-[11px]"></select>
                         <select id="habit-month-select" onchange="changeMonth()" class="bg-transparent font-semibold border-none text-pink-700 focus:ring-0 cursor-pointer text-[11px] text-center max-w-[70px]">
                             <option value="0">Janv.</option>
                             <option value="1">Févr.</option>
@@ -344,7 +356,7 @@
                     🎯 Todo
                 </button>
                 <button onclick="switchTodoSubTab('plan-2026')" id="btn-subtab-plan-2026" class="subtab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
-                    📅 2026
+                    📅 Plan
                 </button>
             </div>
 
@@ -369,7 +381,8 @@
             <div id="subtab-plan-2026" class="subtab-content space-y-6">
                 <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-100 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
-                        <h2 class="text-base sm:text-lg font-bold text-slate-800">Plan 2026</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-800">Plan</h2>
+                        <select id="plan-year-select" onchange="changePlanYear()" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm font-semibold text-slate-700"></select>
                         <span id="plan-completion-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">0% terminé</span>
                     </div>
                     <button onclick="managePlanCategories()" class="bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 font-semibold px-4 py-2 rounded-xl text-xs transition-colors flex items-center gap-1.5 w-fit">
@@ -1153,7 +1166,7 @@
                 Restaurer une sauvegarde automatique
             </button>
         </div>
-        <p>© Made in Jeny - 2026</p>
+        <p>© Made in Jeny</p>
         <p id="auto-backup-status" class="mt-1.5 text-[11px] text-slate-300"></p>
     </footer>
 
@@ -1269,6 +1282,7 @@
                 // On repart d'un état "non chargé" tant que Firestore n'a pas confirmé
                 // le contenu réel du document (succès OU absence avérée du document).
                 dataLoaded = false;
+                window.__jenyLoaded = false;
 
                 unsubscribeSnapshot = onSnapshot(currentUserDocRef, (docSnap) => {
                     if (docSnap.exists()) {
@@ -1291,6 +1305,7 @@
                         window.sportActivities = data.sportActivities || window.sportActivities;
                         migrateBudgetPlan();
 
+                        window.__jenyLoaded = true;
                         dataLoaded = true; // chargement réel confirmé : saveData() est désormais autorisé
 
                         renderHabits();
@@ -1302,9 +1317,10 @@
                         renderPasswordNotes();
                         renderBudget();
                         renderSportHealth();
+                        renderDashboard();
                         maybeRunDailyBackup();
                     } else if (!docSnap.metadata.fromCache) {
-                        // Garde-fou anti-perte de données (même correctif que sur LilyTracker suite à
+                        // Garde-fou anti-perte de données (correctif ajouté suite à
                         // l'incident du 2 sept. 2026) : un faux "document inexistant" au chargement
                         // (souci réseau/cache au premier chargement) peut faire écraser silencieusement
                         // toutes les données réelles par les valeurs par défaut ci-dessous. On ignore
@@ -1409,7 +1425,7 @@
         };
 
         // Sauvegarde automatique quotidienne — aucune action manuelle requise (même dispositif que
-        // sur LilyTracker). À chaque ouverture de l'app où les vraies données ont bien été chargées,
+        //  À chaque ouverture de l'app où les vraies données ont bien été chargées,
         // copie l'état courant dans users/{uid}/backups/{AAAA-MM-JJ} (une fois par jour calendaire
         // maximum : on vérifie d'abord si la sauvegarde du jour existe déjà). C'est un filet de secours
         // indépendant du document principal : même si un futur bug l'écrase à nouveau, un instantané
@@ -1662,12 +1678,10 @@
             { id: 2, title: "15 mins de lecture", category: "Loisirs", history: {} }
         ];
         window.todoData = {
-            "Airbnb": [{ id: 101, text: "Répondre aux messages", completed: false }],
             "TODO": [{ id: 105, text: "Exemple de tâche", completed: false }]
         };
-        window.planCategories = ["Airbnb", "Roman graphique", "TODO", "Sport"];
+        window.planCategories = ["Perso", "TODO", "Sport"];
         window.planGoals = [
-            { id: 201, text: "Lancer les réservations", category: "Airbnb", completed: false, month: "Mars" }
         ];
 
         // --- DONNÉES AGENDA ---
@@ -1777,6 +1791,115 @@
 
         let selectedMobileDay = new Date().getDate();
 
+        // --- TABLEAU DE BORD ---
+        const SPORT_WEEK_GOAL = 2; // séances par semaine
+
+        function dashEsc(t) {
+            return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+        function dashCard(title, color, content, tab, sub) {
+            const link = tab ? `<button onclick="dashOpen('${tab}','${sub || ''}')" class="text-[11px] font-semibold text-slate-400 hover:text-pink-600">Ouvrir ›</button>` : '';
+            return `<div class="bg-white rounded-2xl border border-slate-100 shadow-xs p-4">
+                <div class="flex justify-between items-center mb-2"><span class="text-[11px] font-bold uppercase tracking-wide ${color}">${title}</span>${link}</div>${content}</div>`;
+        }
+        function dashOpen(tab, sub) {
+            switchTab(tab);
+            if (tab === 'sante' && sub) switchSanteSubTab(sub);
+            window.scrollTo({ top: 0 });
+        }
+        function dashWeekSessions() {
+            const n = new Date();
+            const monday = new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7));
+            const from = formatDateISO(monday), to = formatDateISO(n);
+            return (window.sportActivities || []).filter(a => a.date >= from && a.date <= to);
+        }
+        function dashQuickWalk() {
+            if (!window.__jenyLoaded) return;
+            window.sportActivities.push({ id: Date.now(), date: formatDateISO(new Date()), type: 'Marche', duration: 10, note: 'Petit élan' });
+            triggerConfetti();
+            saveData(); renderSportHealth(); renderDashboard();
+        }
+        function dashAddWeight() {
+            if (!window.__jenyLoaded) return;
+            const weight = parseFloat((document.getElementById('dash-weight').value || '').replace(',', '.'));
+            if (isNaN(weight) || weight < 20 || weight > 300) { alert("Merci d'indiquer un poids valide."); return; }
+            const date = formatDateISO(new Date());
+            // Une seule pesée par jour depuis l'accueil : la nouvelle remplace celle du jour.
+            window.sportMeasurements = window.sportMeasurements.filter(m => m.date !== date);
+            window.sportMeasurements.push({ id: Date.now(), date, weight });
+            saveData(); renderSportHealth(); renderDashboard();
+        }
+        function dashHabit(id, checked) {
+            if (!window.__jenyLoaded) return;
+            const n = new Date();
+            toggleHabitDay(id, `${n.getFullYear()}-${n.getMonth()}-${n.getDate()}`, checked);
+            renderDashboard();
+        }
+        function renderDashboard() {
+            const body = document.getElementById('dashboard-body');
+            if (!body) return;
+            const now = new Date();
+            document.getElementById('dashboard-date').innerText = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            if (!window.__jenyLoaded) {
+                body.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-slate-400">⏳ Chargement de tes données…</div>';
+                return;
+            }
+            const empty = t => `<p class="text-sm text-slate-400">${t}</p>`;
+
+            // Élan sport
+            const done = dashWeekSessions().length;
+            const pct = Math.min(100, Math.round(done / SPORT_WEEK_GOAL * 100));
+            const message = done === 0 ? "10 minutes de marche, et la semaine est lancée."
+                : done < SPORT_WEEK_GOAL ? "C'est parti ! Encore une séance et l'objectif est atteint."
+                : "Objectif de la semaine atteint, bravo 🎉";
+            const sport = dashCard('🏃 Petit élan', 'text-teal-600',
+                `<div class="text-2xl font-extrabold text-slate-800">${done} <span class="text-sm font-semibold text-slate-400">/ ${SPORT_WEEK_GOAL} séances cette semaine</span></div>
+                 <div class="h-2 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-2 bg-teal-500" style="width:${pct}%"></div></div>
+                 <p class="text-sm text-slate-600 mt-2">${message}</p>
+                 <button onclick="dashQuickWalk()" class="mt-2 bg-teal-500 hover:bg-teal-600 text-white font-semibold px-3 py-2 rounded-xl text-xs">✓ J'ai marché 10 min</button>`, 'sante', 'sport');
+
+            // Poids
+            const m = [...(window.sportMeasurements || [])].sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+            let weightInfo = empty('Aucune pesée pour le moment.');
+            if (m.length) {
+                const last = m[m.length - 1], prev = m[m.length - 2];
+                const fmt = x => Number(x).toFixed(1).replace('.', ',');
+                const d = prev ? Math.round((last.weight - prev.weight) * 10) / 10 : null;
+                weightInfo = `<div class="text-2xl font-extrabold text-slate-800">${fmt(last.weight)} <span class="text-sm font-semibold text-slate-400">kg</span>
+                    ${d === null ? '' : `<span class="text-xs font-semibold text-slate-500 ml-2">${d > 0 ? '+' : ''}${fmt(d)} kg</span>`}</div>
+                    <p class="text-[11px] text-slate-400">Pesée du ${new Date(last.date + 'T00:00:00').toLocaleDateString('fr-FR')}</p>`;
+            }
+            const weight = dashCard('⚖️ Poids', 'text-sky-600', `${weightInfo}
+                <div class="flex gap-2 mt-2"><input id="dash-weight" type="text" inputmode="decimal" placeholder="Poids du jour (kg)" onkeydown="if(event.key==='Enter')dashAddWeight()" class="min-w-0 flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                <button onclick="dashAddWeight()" class="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-3 rounded-xl text-xs">Noter</button></div>`, 'sante', 'sport');
+
+            // Habitudes du jour
+            const key = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+            const list = window.habits || [];
+            const habitsHtml = dashCard('🌱 Habitudes du jour', 'text-pink-600', list.length
+                ? list.map(h => `<label class="flex items-center gap-2 py-1 text-sm text-slate-700"><input type="checkbox" ${h.history && h.history[key] ? 'checked' : ''} onchange="dashHabit(${Number(h.id)}, this.checked)" class="w-4 h-4 accent-pink-600">${dashEsc(h.title)}</label>`).join('')
+                : empty('Aucune habitude à cocher.'), 'habit-tracker');
+
+            // Agenda du jour
+            const events = getAgendaEventsForDate(now);
+            const agenda = dashCard('🗓️ Aujourd\'hui', 'text-purple-600', events.length
+                ? events.map(e => `<div class="text-sm text-slate-700 py-0.5">${dashEsc(e.emoji)} ${e.startTime ? dashEsc(e.startTime) + ' ' : ''}${dashEsc(e.title)}</div>`).join('')
+                : empty('Rien de prévu.'), 'agenda');
+
+            // À faire
+            const open = Object.values(window.todoData || {}).flat().filter(t => !t.completed);
+            const todo = dashCard('🎯 À faire', 'text-rose-600', open.length
+                ? open.slice(0, 5).map(t => `<div class="text-sm text-slate-700 py-0.5">• ${dashEsc(t.text)}</div>`).join('') + (open.length > 5 ? empty(`+ ${open.length - 5} autres`) : '')
+                : empty('Tout est fait.'), 'todo');
+
+            // Repas
+            const plan = (window.mealPlans || {})[formatDateISO(now)] || {};
+            const meal = (l, v) => `<div class="text-sm py-0.5"><span class="text-[10px] font-semibold text-slate-400 uppercase mr-1">${l}</span>${v ? dashEsc(v) : '<span class="text-slate-300">Non prévu</span>'}</div>`;
+            const meals = dashCard('🍳 Au menu', 'text-amber-600', meal('Midi', plan.lunch) + meal('Soir', plan.dinner), 'sante', 'recette');
+
+            body.innerHTML = sport + weight + habitsHtml + agenda + todo + meals;
+        }
+
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => {
@@ -1792,6 +1915,8 @@
             if (typeof updateImageWeightFooter === 'function') {
                 updateImageWeightFooter();
             }
+
+            if (tabId === 'dashboard') renderDashboard();
 
             if (tabId === 'agenda' && typeof renderAgenda === 'function') {
                 renderAgenda();
@@ -2372,9 +2497,37 @@
             renderAgenda();
         }
 
+        const LAST_YEAR = Math.max(2027, new Date().getFullYear() + 1);
+        let trackerYear = Math.max(2026, new Date().getFullYear());
+        let planYear = trackerYear;
+
+        function fillYearSelect(id, value) {
+            const select = document.getElementById(id);
+            if (!select) return;
+            select.innerHTML = '';
+            for (let y = 2026; y <= LAST_YEAR; y++) select.add(new Option(y, y));
+            select.value = value;
+        }
+        function setTrackerYear(year) {
+            trackerYear = year;
+            fillYearSelect('habit-year-select', year);
+        }
+        function changeYear() {
+            trackerYear = parseInt(document.getElementById('habit-year-select').value);
+            changeMonth();
+        }
+        function changePlanYear() {
+            planYear = parseInt(document.getElementById('plan-year-select').value);
+            renderPlanGoals();
+        }
+        // Les objectifs saisis avant l'ajout des années sont ceux de 2026.
+        function goalsOfPlanYear() {
+            return planGoals.filter(g => (g.year || 2026) === planYear);
+        }
+
         function changeMonth() {
             const monthIndex = parseInt(document.getElementById('habit-month-select').value);
-            const totalDays = getDaysInMonth(monthIndex, 2026);
+            const totalDays = getDaysInMonth(monthIndex, trackerYear);
             if (selectedMobileDay > totalDays) selectedMobileDay = totalDays;
             renderHabits();
         }
@@ -2382,15 +2535,16 @@
         function navigateMonth(delta) {
             const select = document.getElementById('habit-month-select');
             let monthIndex = parseInt(select.value) + delta;
-            if (monthIndex < 0) monthIndex = 11;
-            if (monthIndex > 11) monthIndex = 0;
+            if (monthIndex < 0 && trackerYear > 2026) { monthIndex = 11; setTrackerYear(trackerYear - 1); }
+            if (monthIndex > 11 && trackerYear < LAST_YEAR) { monthIndex = 0; setTrackerYear(trackerYear + 1); }
+            monthIndex = Math.max(0, Math.min(11, monthIndex));
             select.value = monthIndex.toString();
             changeMonth();
         }
 
         function navigateMobileDay(delta) {
             const monthIndex = parseInt(document.getElementById('habit-month-select').value);
-            const totalDays = getDaysInMonth(monthIndex, 2026);
+            const totalDays = getDaysInMonth(monthIndex, trackerYear);
             selectedMobileDay += delta;
             if (selectedMobileDay < 1) selectedMobileDay = 1;
             if (selectedMobileDay > totalDays) selectedMobileDay = totalDays;
@@ -2399,7 +2553,7 @@
 
         function renderHabits() {
             const monthIndex = parseInt(document.getElementById('habit-month-select').value);
-            const totalDays = getDaysInMonth(monthIndex, 2026);
+            const totalDays = getDaysInMonth(monthIndex, trackerYear);
             const container = document.getElementById('habits-by-category-container');
             container.innerHTML = '';
 
@@ -2437,9 +2591,9 @@
                                 `;
 
                                 for (let d = 1; d <= totalDays; d++) {
-                                    const checkDate = new Date(2026, monthIndex, d);
+                                    const checkDate = new Date(trackerYear, monthIndex, d);
                                     const isWeekend = checkDate.getDay() === 0 || checkDate.getDay() === 6;
-                                    const isToday = (realYear === 2026 && monthIndex === realMonth && d === realDay);
+                                    const isToday = (realYear === trackerYear && monthIndex === realMonth && d === realDay);
                                     const highlightClass = isToday ? 'bg-pink-600 text-white rounded-full p-0.5 inline-block w-5 h-5 text-center leading-4 shadow-sm' : '';
                                     const weekendClass = isWeekend ? 'bg-slate-100' : '';
                                     const isMobileVisible = (d === selectedMobileDay || d === selectedMobileDay - 1) ? 'mobile-visible' : '';
@@ -2460,11 +2614,11 @@
                     let daysHtml = '';
 
                     for (let d = 1; d <= totalDays; d++) {
-                        const key = `2026-${monthIndex}-${d}`;
+                        const key = `${trackerYear}-${monthIndex}-${d}`;
                         const isDone = habit.history[key] || false;
                         if (isDone) doneCount++;
 
-                        const checkDate = new Date(2026, monthIndex, d);
+                        const checkDate = new Date(trackerYear, monthIndex, d);
                         const isWeekend = checkDate.getDay() === 0 || checkDate.getDay() === 6;
                         const weekendClass = isWeekend ? 'bg-slate-100/70' : '';
                         const isMobileVisible = (d === selectedMobileDay || d === selectedMobileDay - 1) ? 'mobile-visible' : '';
@@ -2511,8 +2665,8 @@
                 `;
                 for (let d = 1; d <= totalDays; d++) {
                     let catColumnTotal = 0;
-                    catHabits.forEach(h => { if(h.history[`2026-${monthIndex}-${d}`]) catColumnTotal++; });
-                    const checkDate = new Date(2026, monthIndex, d);
+                    catHabits.forEach(h => { if(h.history[`${trackerYear}-${monthIndex}-${d}`]) catColumnTotal++; });
+                    const checkDate = new Date(trackerYear, monthIndex, d);
                     const isWeekend = checkDate.getDay() === 0 || checkDate.getDay() === 6;
                     const weekendClass = isWeekend ? 'bg-slate-200/50' : '';
                     const isMobileVisible = (d === selectedMobileDay || d === selectedMobileDay - 1) ? 'mobile-visible' : '';
@@ -3667,12 +3821,12 @@
             if (!ganttContainer) return;
             ganttContainer.innerHTML = '';
 
-            if (planGoals.length === 0) {
+            if (goalsOfPlanYear().length === 0) {
                 ganttContainer.innerHTML = `<p class="text-xs text-center text-slate-400 py-4">Aucun objectif à afficher sur le rétroplanning.</p>`;
                 return;
             }
 
-            planGoals.forEach(goal => {
+            goalsOfPlanYear().forEach(goal => {
                 const monthIndex = monthsList.indexOf(goal.month);
                 const colors = getCategoryColor(goal.category);
 
@@ -3713,8 +3867,8 @@
 
             const completionBadge = document.getElementById('plan-completion-badge');
             if (completionBadge) {
-                const totalGoals = planGoals.length;
-                const completedGoals = planGoals.filter(g => g.completed).length;
+                const totalGoals = goalsOfPlanYear().length;
+                const completedGoals = goalsOfPlanYear().filter(g => g.completed).length;
                 const percent = totalGoals > 0 ? Math.round((completedGoals / totalGoals) * 100) : 0;
                 completionBadge.innerText = `${percent}% terminé`;
             }
@@ -3723,7 +3877,7 @@
             if(!tbody) return;
             tbody.innerHTML = '';
 
-            planGoals.forEach(goal => {
+            goalsOfPlanYear().forEach(goal => {
                 const colors = getCategoryColor(goal.category);
                 const rowCompletedClass = goal.completed ? 'bg-slate-100/70 text-slate-400 opacity-60' : 'hover:bg-slate-50/50';
 
@@ -3774,6 +3928,7 @@
                 text: textInput.value.trim(),
                 category: catSelect.value || "TODO",
                 month: monthSelect.value,
+                year: planYear,
                 completed: false
             });
 
@@ -4340,9 +4495,11 @@
 
 
         window.onload = function() {
-            switchTab('habit-tracker');
+            switchTab('dashboard');
             const currentRealMonth = new Date().getMonth();
             document.getElementById('habit-month-select').value = currentRealMonth.toString();
+            setTrackerYear(trackerYear);
+            fillYearSelect('plan-year-select', planYear);
 
             const budgetDateEl = document.getElementById('new-budget-date');
             if (budgetDateEl) budgetDateEl.value = formatDateISO(new Date());
